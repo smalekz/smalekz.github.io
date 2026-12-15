@@ -78,8 +78,8 @@ function he (){
         ],
         "geo": {
             "@type": "GeoCoordinates",
-            "latitude": 40.424513
-            "longitude": 49.826117
+            "latitude": 40.424513,
+            "longitude": 49.826117,
         },
             
          "address": {

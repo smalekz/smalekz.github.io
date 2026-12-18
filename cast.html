@@ -1,0 +1,867 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#033">
+<meta name="referrer" content="no-referrer">
+<title>پادکست زنده دلخواه</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;800&display=swap">
+<style>
+*,*::before,*::after,input,select,button,textarea,code,pre{
+  font-family:'Vazirmatn',system-ui,sans-serif !important;
+  box-sizing:border-box;
+}
+:root{
+  --bg:#033;--card:#022;--in:#011;--gold:#f5c518;
+  --glow:rgba(245,197,24,.32);--bd:rgba(245,197,24,.2);
+  --tx:#f3f7f7;--mu:#b8cccc;--ok:#34d399;--er:#f87171;--wn:#fbbf24;
+}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--tx);min-height:100vh;overflow-x:hidden;-webkit-tap-highlight-color:transparent}
+.app{max-width:720px;margin:0 auto;padding:12px 12px 24px;display:flex;flex-direction:column;gap:11px}
+
+/* Transparent 3-column single-row header */
+.hdr{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;padding:2px 2px 0;background:transparent;border:0}
+.hdr-r{justify-self:start;min-width:0}
+.hdr-t{margin:0;font-size:17px;font-weight:800;color:var(--gold);line-height:1.25;text-shadow:0 0 12px var(--glow);white-space:nowrap}
+.hdr-s{font-size:10px;color:#fff;opacity:.92;margin-top:2px;white-space:nowrap}
+.hdr-c{justify-self:center;text-align:center;line-height:1.18;user-select:none;padding:0 4px}
+.hdr-c span{display:block;font-size:9.5px;color:#fff;opacity:.9;font-weight:500;white-space:nowrap}
+.hdr-l{justify-self:end}
+.pill{background:var(--card);color:var(--gold);border:1px solid var(--bd);border-radius:999px;padding:6px 11px;font-size:11px;font-weight:700;cursor:pointer;white-space:nowrap;min-height:32px;transition:.15s}
+.pill.on{background:var(--gold);color:#011;border-color:var(--gold);box-shadow:0 0 10px var(--glow)}
+
+/* Cards & Inputs */
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:11px;display:flex;flex-direction:column;gap:9px}
+.row-sb{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+label,.lbl{font-size:11.5px;font-weight:700;color:var(--gold);display:block;margin-bottom:4px}
+.hint{font-size:10px;color:#fff;opacity:.88;font-weight:400}
+.api-row{display:flex;gap:6px;align-items:stretch}
+.in{width:100%;height:40px;background:var(--in);color:var(--tx);border:1px solid var(--bd);border-radius:10px;padding:0 10px;font-size:12.5px;outline:none;transition:.15s}
+.in:focus{border-color:var(--gold);box-shadow:0 0 0 2px rgba(245,197,24,.15)}
+.in::placeholder{color:#7f9c9c}
+.ltr{direction:ltr;text-align:left}
+.btn-s{background:var(--in);color:var(--tx);border:1px solid var(--bd);border-radius:10px;padding:0 10px;height:40px;font-size:11px;font-weight:700;cursor:pointer;white-space:nowrap;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.btn-s:hover{border-color:var(--gold);color:var(--gold)}
+
+/* Exact 50% / 50% Topic & Narrator Row */
+.half{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:end}
+.half>div{min-width:0;display:flex;flex-direction:column}
+.half .in{width:100%;height:40px}
+
+/* Strictly 3 Control Buttons */
+.ctrls{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:8px}
+.btn{height:42px;border-radius:11px;border:1px solid var(--bd);background:var(--in);color:var(--tx);font-size:12.5px;font-weight:800;cursor:pointer;transition:.15s}
+.btn:disabled{opacity:.42;cursor:not-allowed}
+.btn-g{background:var(--gold);color:#011;border-color:var(--gold);box-shadow:0 0 14px var(--glow)}
+.btn-g:hover:not(:disabled){filter:brightness(1.06)}
+.btn-st{color:#fca5a5;border-color:rgba(248,113,113,.35)}
+
+/* Status & Badges */
+.st-bar{background:var(--in);border:1px solid var(--bd);border-radius:10px;padding:6px 10px;text-align:center;font-size:10.5px;color:var(--tx);line-height:1.6}
+.sep{color:var(--gold);opacity:.65}
+.bg{background:var(--in);border:1px solid var(--bd);border-radius:999px;padding:2px 8px;color:var(--tx);font-size:10px;white-space:nowrap}
+.bg.ok{color:var(--ok);border-color:rgba(52,211,153,.4)}
+.bg.wn{color:var(--wn);border-color:rgba(251,191,36,.4)}
+.bg.er{color:var(--er);border-color:rgba(248,113,113,.4)}
+.err{background:rgba(248,113,113,.12);border:1px solid rgba(248,113,113,.45);color:#fecaca;border-radius:9px;padding:6px 9px;font-size:11px;display:none}
+.err.show{display:block}
+
+/* 3-line scrollable Live Text Box */
+.live{background:var(--in);border:1px solid var(--bd);border-radius:12px;padding:8px 10px;height:110px;overflow-y:auto;display:flex;flex-direction:column;gap:7px;scroll-behavior:smooth}
+.empty{font-size:11.5px;color:var(--mu);text-align:center;margin:auto 0;line-height:1.6}
+.pkt{background:var(--card);border:1px solid rgba(245,197,24,.18);border-radius:9px;padding:7px 9px}
+.pkt.play{border-color:var(--gold);box-shadow:0 0 8px rgba(245,197,24,.22)}
+.pkt-h{display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin-bottom:4px}
+.pkt-b{margin:0;font-size:12px;line-height:1.7;color:var(--tx);text-align:justify}
+
+/* Dual-column Model Queues (3 rows scrollable) */
+.qg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.qp{background:var(--in);border:1px solid var(--bd);border-radius:11px;padding:7px;min-width:0}
+.qh{display:flex;align-items:center;justify-content:space-between;font-size:10.5px;font-weight:700;color:var(--gold);margin-bottom:5px;padding:0 2px}
+.ql{height:98px;overflow-y:auto;display:flex;flex-direction:column;gap:4px}
+.qi{display:flex;align-items:center;justify-content:space-between;gap:5px;background:var(--card);border:1px solid rgba(245,197,24,.12);border-radius:7px;padding:4px 6px;font-size:9.8px;min-height:28px}
+.qn{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--tx);direction:ltr;text-align:left;min-width:0;flex:1}
+.qs{white-space:nowrap;font-size:9.2px;font-weight:700;color:var(--mu);flex-shrink:0}
+.qi.run{border-color:var(--gold)}.qi.run .qs{color:var(--gold)}
+.qi.ok .qs{color:var(--ok)}.qi.er .qs{color:var(--er)}.qi.wn .qs{color:var(--wn)}
+
+/* Collapsible Logs */
+details.logs{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:8px 10px}
+details.logs summary{cursor:pointer;font-size:11.5px;font-weight:700;color:var(--gold);display:flex;align-items:center;justify-content:space-between;list-style:none;user-select:none}
+details.logs summary::-webkit-details-marker{display:none}
+.ll{margin-top:8px;background:var(--in);border:1px solid var(--bd);border-radius:9px;padding:6px;max-height:190px;overflow-y:auto;display:flex;flex-direction:column;gap:3px}
+.lr{font-size:10px;line-height:1.48;color:var(--mu);border-bottom:1px dashed rgba(245,197,24,.1);padding-bottom:2px;word-break:break-word}
+.lr.ok{color:var(--ok)}.lr.wn{color:var(--wn)}.lr.er{color:var(--er)}
+.lt{display:flex;justify-content:flex-end;gap:6px;margin-top:6px}
+.bxs{background:var(--in);color:var(--tx);border:1px solid var(--bd);border-radius:7px;padding:3px 9px;font-size:10px;cursor:pointer}
+.bxs:hover{border-color:var(--gold);color:var(--gold)}
+</style>
+</head>
+<body>
+<div class="app">
+  <!-- Transparent 3-column Header -->
+  <header class="hdr">
+    <div class="hdr-r">
+      <h1 class="hdr-t">پادکست زنده دلخواه</h1>
+      <div class="hdr-s">با تحریم شکن استفاده شود</div>
+    </div>
+    <div class="hdr-c">
+      <span>saber malekzadeh</span>
+      <span>صابر ملک زاده</span>
+    </div>
+    <div class="hdr-l">
+      <button type="button" id="sleepBtn" class="pill">تایمر خواب</button>
+    </div>
+  </header>
+
+  <!-- Settings & Controls Card -->
+  <section class="card">
+    <div>
+      <div class="row-sb">
+        <label for="apiIn" style="margin:0">کلید API گوگل AI Studio</label>
+        <span class="hint">با فاصله بین کلیدها می‌توانید چند کلید اضافه کنید</span>
+      </div>
+      <div class="api-row" style="margin-top:4px">
+        <input id="apiIn" type="password" class="in ltr" placeholder="AIzaSy... AIzaSy..." autocomplete="off" spellcheck="false">
+        <button type="button" id="eyeBtn" class="btn-s">نمایش</button>
+        <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer" class="btn-s">دریافت کلید شخصی</a>
+      </div>
+    </div>
+
+    <!-- Exact 50% / 50% Topic & Narrator Row -->
+    <div class="half">
+      <div>
+        <label for="topicIn">موضوع پادکست</label>
+        <input id="topicIn" type="text" class="in" value="تاریخ دیرین ترکان فلات ایران">
+      </div>
+      <div>
+        <label for="voiceSel">انتخاب گوینده</label>
+        <select id="voiceSel" class="in">
+          <option value="Kore" selected>کوره — خانم (روشن و دقیق)</option>
+          <option value="Aoede">آئوده — خانم (آرام و گرم)</option>
+          <option value="Leda">لدا — خانم (ملایم و مستند)</option>
+          <option value="Zephyr">زفیر — خانم (شفاف و روان)</option>
+          <option value="Callirrhoe">کالیروئه — خانم (عمیق و صمیمی)</option>
+          <option value="Autonoe">آتونوئه — خانم (متین و علمی)</option>
+          <option value="Orus">اوروس — آقا (مستند و بم)</option>
+          <option value="Charon">شارون — آقا (عمیق و تحلیلی)</option>
+          <option value="Fenrir">فنریر — آقا (رسا و تاریخی)</option>
+          <option value="Puck">پاک — آقا (پرانرژی و روان)</option>
+          <option value="Alnilam">النیلام — آقا (محکم و جدی)</option>
+          <option value="Algieba">الجیبا — آقا (آرام و نرم)</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Strictly 3 Control Buttons -->
+    <div class="ctrls">
+      <button type="button" id="startBtn" class="btn btn-g">شروع پادکست</button>
+      <button type="button" id="pauseBtn" class="btn" disabled>مکث / ادامه</button>
+      <button type="button" id="stopBtn" class="btn btn-st" disabled>توقف کامل</button>
+    </div>
+
+    <div class="st-bar">
+      <span id="stepB">وضعیت: آماده</span><span class="sep"> | </span><span id="keyB">کلید: ۰</span><span class="sep"> | </span><span id="webB">وب: در انتظار</span><span class="sep"> | </span><span id="bufB">پخش: بیکار</span>
+    </div>
+    <div id="errB" class="err"></div>
+  </section>
+
+  <!-- Live Text + Dual Model Queues -->
+  <section class="card" style="padding:9px">
+    <div class="row-sb">
+      <span class="lbl" style="margin:0">متن زنده پادکست</span>
+      <span id="pktB" class="bg">۰ بسته</span>
+    </div>
+    <div id="liveBox" class="live">
+      <div class="empty">کلید API را وارد کنید و روی <strong>شروع پادکست</strong> بزنید تا روایت مستند و پیوسته آغاز شود.</div>
+    </div>
+    <div class="qg">
+      <div class="qp">
+        <div class="qh"><span>مدل‌های متنی</span><span id="txtC">۰</span></div>
+        <div id="txtQ" class="ql"><div class="qi"><span class="qn">در انتظار کلید...</span><span class="qs">—</span></div></div>
+      </div>
+      <div class="qp">
+        <div class="qh"><span>مدل‌های گفتاری</span><span id="ttsC">۰</span></div>
+        <div id="ttsQ" class="ql"><div class="qi"><span class="qn">در انتظار کلید...</span><span class="qs">—</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Collapsible Technical Logs -->
+  <details class="logs">
+    <summary><span>گزارش فنی</span><span id="logC" class="bg">۰</span></summary>
+    <div id="logL" class="ll"><div class="lr">آماده...</div></div>
+    <div class="lt">
+      <button type="button" id="copyLogBtn" class="bxs">کپی گزارش</button>
+      <button type="button" id="clrLogBtn" class="bxs">پاک‌سازی</button>
+    </div>
+  </details>
+</div>
+
+<audio id="player" playsinline preload="auto"></audio>
+
+<script>
+(()=>{
+'use strict';
+const API='https://generativelanguage.googleapis.com/v1beta';
+const LS_K='lp_keys_v2',LS_T='lp_topic_v2',LS_V='lp_voice_v2';
+const DEF_TOPIC='تاریخ دیرین ترکان فلات ایران';
+const OLD_TOPICS=new Set(['تاریخ تبریز','تاریخ دیرین ترکان ایران']);
+const T_DISC=8000,T_TTFB=3800,T_STALL=4500,T_TXT_ALL=15000;
+const T_TTS_FLASH=60000,T_TTS_PRO=80000,T_WEB=7000;
+const MIN_W=450,MAX_W=550,MAX_LOG=150;
+const SLEEP_M=[0,15,30,45,60];
+const EXCLUDE_RE=/gemma|omni|transcri|tts|audio|image|imagen|veo|video|embed|aqa|live|learnlm|robotics|computer-use|dialog|banana|lyria/i;
+const STOP_W=new Set(['و','در','به','از','که','این','آن','با','برای','را','است','بود','شد','می','یا','بر','تا','هم','یک','درباره','مورد','تاریخچه','معرفی','تحلیل','بررسی','the','of','in','and','for','to','a','an','on','about']);
+const TTS_SEEDS=['gemini-2.5-pro-preview-tts','gemini-2.5-flash-preview-tts'];
+
+const $=id=>document.getElementById(id);
+const el={
+  sleep:$('sleepBtn'),api:$('apiIn'),eye:$('eyeBtn'),topic:$('topicIn'),
+  voice:$('voiceSel'),start:$('startBtn'),pause:$('pauseBtn'),stop:$('stopBtn'),
+  step:$('stepB'),keyB:$('keyB'),webB:$('webB'),bufB:$('bufB'),err:$('errB'),
+  pktB:$('pktB'),live:$('liveBox'),txtC:$('txtC'),ttsC:$('ttsC'),
+  txtQ:$('txtQ'),ttsQ:$('ttsQ'),logC:$('logC'),logL:$('logL'),
+  copyLog:$('copyLogBtn'),clrLog:$('clrLogBtn'),audio:$('player')
+};
+
+const st={
+  keys:[],txtM:[],ttsM:[],health:new Map(),domTxt:new Map(),domTts:new Map(),
+  run:false,paused:false,sid:0,pkts:[],playIdx:0,txtBusy:false,ttsBusy:false,
+  webCtx:'',webTag:'بدون وب',abTxt:null,abTts:null,abDisc:null,discT:null,
+  slIdx:0,slEnd:0,slIv:null,wake:null,logs:[],actx:null
+};
+
+const fa=n=>String(n).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
+const esc=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const wc=t=>String(t||'').trim().split(/\s+/).filter(Boolean).length;
+
+function log(lv,msg){
+  const ts=new Date().toLocaleTimeString('en-GB',{hour12:false});
+  st.logs.unshift({lv,txt:`[${ts}] ${msg}`});
+  if(st.logs.length>MAX_LOG)st.logs.length=MAX_LOG;
+  el.logC.textContent=fa(st.logs.length);
+  el.logL.innerHTML=st.logs.map(x=>`<div class="lr ${x.lv}">${esc(x.txt)}</div>`).join('');
+}
+function showErr(m){el.err.textContent=m||'';el.err.classList.toggle('show',!!m);}
+function parseKeys(){
+  const raw=el.api.value||'';
+  st.keys=[...new Set(raw.split(/[\s,;]+/).map(s=>s.trim()).filter(s=>s.length>12))];
+  el.keyB.textContent=`کلید: ${fa(st.keys.length)}`;
+  try{localStorage.setItem(LS_K,raw.trim())}catch{}
+  return st.keys;
+}
+
+/* Health cache per key::model */
+const hk=(k,m)=>k+'::'+m;
+const markH=(k,m,s,ms=0)=>s==='ok'?st.health.delete(hk(k,m)):st.health.set(hk(k,m),{s,u:s==='dead'?Infinity:Date.now()+(ms||45000)});
+const canUse=(k,m)=>{const h=st.health.get(hk(k,m));return !h||(h.s==='cool'&&Date.now()>=h.u);};
+
+/* Generation-first Heavy-to-Light Ranking */
+function parseVer(id){
+  const s=id.toLowerCase(),m=s.match(/(\d+(?:\.\d+)?)/);
+  if(s.includes('-latest'))return m?parseFloat(m[1])+0.01:2.6;
+  return m?parseFloat(m[1]):0;
+}
+function tierOf(id,isTts){
+  const s=id.toLowerCase();
+  if(isTts)return s.includes('pro')?3:s.includes('lite')?1:s.includes('flash')?2:0;
+  return s.includes('ultra')?5:s.includes('pro')?4:s.includes('thinking')?3:(s.includes('flash-lite')||s.includes('lite'))?1:s.includes('flash')?2:0;
+}
+const stabOf=id=>/exp/i.test(id)?1:/preview/i.test(id)?2:3;
+const rank=list=>list.sort((a,b)=>(b.v-a.v)||(b.t-a.t)||(b.s-a.s)||((b.lim||0)-(a.lim||0)));
+
+/* In-place Queue DOM */
+function buildQ(box,map,list,cnt){
+  map.clear();cnt.textContent=fa(list.length);
+  if(!list.length){box.innerHTML='<div class="qi"><span class="qn">مدلی یافت نشد</span><span class="qs">—</span></div>';return;}
+  const f=document.createDocumentFragment();
+  list.forEach(m=>{
+    const r=document.createElement('div');r.className='qi';
+    const n=document.createElement('span');n.className='qn';n.textContent=m.id;n.title=m.id;
+    const s=document.createElement('span');s.className='qs';s.textContent='آماده';
+    r.append(n,s);f.append(r);map.set(m.id,{r,s});
+  });
+  box.innerHTML='';box.append(f);
+}
+function setMUI(map,id,cls,txt){const x=map.get(id);if(!x)return;x.r.className='qi'+(cls?' '+cls:'');x.s.textContent=txt;}
+
+/* Auto Discovery */
+function schedDisc(ms=350){clearTimeout(st.discT);st.discT=setTimeout(discover,ms);}
+async function discover(){
+  const ks=parseKeys();if(!ks.length)return;
+  if(st.abDisc)try{st.abDisc.abort()}catch{}
+  const ac=new AbortController();st.abDisc=ac;
+  el.step.textContent='وضعیت: کشف مدل‌ها...';
+  const tMap=new Map(),sMap=new Map();
+
+  for(let i=0;i<ks.length;i++){
+    if(ac.signal.aborted)return;
+    const lac=new AbortController(),to=setTimeout(()=>lac.abort(),T_DISC);
+    ac.signal.addEventListener('abort',()=>lac.abort(),{once:true});
+    try{
+      const r=await fetch(`${API}/models?pageSize=100&key=${encodeURIComponent(ks[i])}`,{signal:lac.signal});
+      if(!r.ok)throw new Error('HTTP '+r.status);
+      const d=await r.json();
+      for(const m of (d.models||[])){
+        if(!(m.supportedGenerationMethods||[]).includes('generateContent'))continue;
+        const id=String(m.name||'').replace(/^models\//,'').trim();if(!id)continue;
+        const low=id.toLowerCase(),lim=(m.inputTokenLimit||0)+(m.outputTokenLimit||0);
+        if(low.includes('tts')&&low.startsWith('gemini')){
+          if(!sMap.has(id))sMap.set(id,{id,v:parseVer(id),t:tierOf(id,true),s:stabOf(id),lim});
+        }else if(low.startsWith('gemini')&&!EXCLUDE_RE.test(low)){
+          if(!tMap.has(id))tMap.set(id,{id,v:parseVer(id),t:tierOf(id,false),s:stabOf(id),lim});
+        }
+      }
+      log('ok',`کشف مدل‌ها با کلید #${i+1} موفق (${tMap.size} متنی، ${sMap.size} گفتاری)`);
+      break;
+    }catch(e){
+      if(!ac.signal.aborted)log('wn',`کشف با کلید #${i+1} ناموفق: ${e.message||e}`);
+    }finally{clearTimeout(to);}
+  }
+  if(ac.signal.aborted)return;
+  if(!sMap.size)TTS_SEEDS.forEach(id=>sMap.set(id,{id,v:parseVer(id),t:tierOf(id,true),s:stabOf(id),lim:0}));
+  st.txtM=rank([...tMap.values()]);
+  st.ttsM=rank([...sMap.values()]);
+  buildQ(el.txtQ,st.domTxt,st.txtM,el.txtC);
+  buildQ(el.ttsQ,st.domTts,st.ttsM,el.ttsC);
+  if(!st.run)el.step.textContent=`وضعیت: آماده (${fa(st.txtM.length)} متنی / ${fa(st.ttsM.length)} گفتاری)`;
+}
+
+/* WEB SEARCH ONLY (NO WIKIPEDIA, NO DIRECT URLs) */
+function makeQueries(topic){
+  const clean=topic.replace(/[^\p{L}\p{N}\s-]/gu,' ').replace(/\s+/g,' ').trim();
+  const toks=clean.split(/\s+/).filter(w=>w.length>1&&!STOP_W.has(w.toLowerCase()));
+  const out=[clean];
+  for(const n of [6,4,3,2])if(toks.length>=n)out.push(toks.slice(0,n).join(' '));
+  return [...new Set(out.filter(Boolean))];
+}
+async function proxyGet(targetUrl,proxy,ms){
+  const ac=new AbortController(),t=setTimeout(()=>ac.abort(),ms);
+  try{
+    const r=await fetch(proxy.u(targetUrl),{signal:ac.signal});
+    if(!r.ok)throw new Error(`HTTP ${r.status}`);
+    let txt=await r.text();
+    if(proxy.json){const j=JSON.parse(txt);txt=String(j.contents||'');}
+    if(!txt||txt.length<200)throw new Error('پاسخ کوتاه');
+    if(/captcha|anomaly|robot|unusual traffic|cf-challenge/i.test(txt.slice(0,4000)))throw new Error('کپچا/مسدود');
+    return txt.slice(0,120000);
+  }finally{clearTimeout(t);}
+}
+function parseSearchHtml(html,engine){
+  const doc=new DOMParser().parseFromString(html,'text/html');
+  const res=[];
+  if(engine==='ddg-html'){
+    doc.querySelectorAll('.result').forEach(n=>{
+      const a=n.querySelector('.result__a');
+      const sn=n.querySelector('.result__snippet');
+      if(a&&sn){
+        const title=a.textContent.trim(),snippet=sn.textContent.trim(),url=a.getAttribute('href')||'';
+        if(title&&snippet.length>20)res.push({title,snippet,url});
+      }
+    });
+  }else if(engine==='ddg-lite'){
+    const links=[...doc.querySelectorAll('a.result-link')];
+    const snips=[...doc.querySelectorAll('.result-snippet')];
+    for(let i=0;i<Math.min(links.length,snips.length);i++){
+      const title=links[i].textContent.trim(),snippet=snips[i].textContent.trim(),url=links[i].getAttribute('href')||'';
+      if(title&&snippet.length>20)res.push({title,snippet,url});
+    }
+  }else if(engine==='yahoo'){
+    doc.querySelectorAll('.algo,.dd.algo').forEach(n=>{
+      const a=n.querySelector('h3 a,a');
+      const sn=n.querySelector('.compText p,p');
+      if(a&&sn){
+        const title=a.textContent.trim(),snippet=sn.textContent.trim(),url=a.getAttribute('href')||'';
+        if(title&&snippet.length>25)res.push({title,snippet,url});
+      }
+    });
+  }
+  return res.slice(0,5);
+}
+async function searchWebOnly(topic){
+  el.webB.textContent='وب: در حال جستجو...';
+  const deadline=Date.now()+T_WEB;
+  const queries=makeQueries(topic);
+  const proxies=[
+    {n:'AllOriginsRaw',u:t=>`https://api.allorigins.win/raw?url=${encodeURIComponent(t)}`},
+    {n:'CodeTabs',u:t=>`https://api.codetabs.com/v1/proxy?quest=${encodeURIComponent(t)}`},
+    {n:'CorsProxy',u:t=>`https://corsproxy.io/?${encodeURIComponent(t)}`},
+    {n:'AllOriginsJSON',json:true,u:t=>`https://api.allorigins.win/get?url=${encodeURIComponent(t)}`}
+  ];
+  const engines=q=>[
+    {id:'ddg-html',n:'DDG-HTML',url:`https://html.duckduckgo.com/html/?q=${encodeURIComponent(q)}`},
+    {id:'ddg-lite',n:'DDG-Lite',url:`https://lite.duckduckgo.com/lite/?q=${encodeURIComponent(q)}`},
+    {id:'yahoo',n:'Yahoo',url:`https://search.yahoo.com/search?p=${encodeURIComponent(q)}`}
+  ];
+
+  for(let qi=0;qi<queries.length;qi++){
+    const rem=deadline-Date.now();if(rem<900)break;
+    const q=queries[qi];
+    log('',`[وب] مرحله ${qi+1}: جستجوی «${q}»`);
+    const engs=engines(q);
+    const raceTasks=[];
+    for(const eng of engs){
+      for(const px of proxies){
+        raceTasks.push(
+          proxyGet(eng.url,px,Math.min(3400,rem)).then(html=>{
+            const items=parseSearchHtml(html,eng.id);
+            if(!items.length)throw new Error('بدون نتیجه');
+            return {items,eng:eng.n,px:px.n};
+          })
+        );
+      }
+    }
+    try{
+      const win=await Promise.any(raceTasks);
+      const formatted=win.items.map((it,i)=>
+        i===0
+          ?`[منبع اصلی #1 — ملاک اولویت اول]\nعنوان: ${it.title}\nخلاصه: ${it.snippet}`
+          :`[منبع تکمیلی #${i+1}]\nعنوان: ${it.title}\nخلاصه: ${it.snippet}`
+      ).join('\n\n');
+      log('ok',`[وب] ✅ موفق (${win.eng} از طریق ${win.px}) | ${win.items.length} نتیجه برای «${q}»`);
+      el.webB.textContent=`وب: ${win.eng} (${fa(win.items.length)})`;
+      return {tag:`وب: ${win.eng}`,text:formatted};
+    }catch(e){
+      log('wn',`[وب] مرحله ${qi+1} برای «${q}» نتیجه‌ای نداد (پروکسی/موتور جستجو)`);
+    }
+  }
+  log('wn','[وب] تمام مراحل جستجوی وب بدون نتیجه ماند — ادامه با دانش قطعی');
+  el.webB.textContent='وب: بدون نتیجه';
+  return {tag:'بدون وب',text:''};
+}
+
+/* Documentary Anti-Hallucination Prompt */
+function buildPrompt(topic,prevTail,retryHint){
+  const sys=[
+    'تو راوی و پژوهشگر یک پادکست مستند، دقیق، تحلیلی و تک‌گوینده فارسی هستی.',
+    'قوانین الزامی:',
+    '1. فقط نثر یکپارچه مستند، تاریخی و تحلیلی تک‌گوینده بنویس. هیچ دیالوگ، نام مجری، سلام، خداحافظی، عنوان، لیست، شماره‌گذاری یا علامت مارک‌داون نداشته باش.',
+    '2. لحن کاملاً مستند، دقیق، سیر زمانی و پرجزئیات باشد؛ از کلی‌گویی، داستان‌سرایی رویایی و جملات پرکننده اکیداً پرهیز کن.',
+    '3. قانون سخت‌گیرانه ضدتوهم: هرگز اطلاعات نامطمئن مانند تاریخ تولد، سن، بیوگرافی شخصی، آمار یا تاریخ‌های تأییدنشده را حدس نزن و از خودت نساز. فقط بر پایه نتایج جستجوی وب ارائه‌شده و حقایق کاملاً قطعی صحبت کن.',
+    `4. طول خروجی باید دقیقاً بین ${MIN_W} تا ${MAX_W} کلمه فارسی (هدف ۴۷۵ تا ۵۲۵ کلمه) باشد.`
+  ].join('\n');
+  let user=`موضوع اصلی: ${topic}\n`;
+  if(st.webCtx)user+=`\nنتایج جستجوی وب (منبع اصلی #1 ملاک و اولویت اول است و منابع تکمیلی برای جزئیات بیشتر هستند):\n${st.webCtx}\n`;
+  if(prevTail)user+=`\nادامه مستقیم و بدون تکرار از انتهای بسته قبل (بدون سلام یا مقدمه):\n${prevTail}\n`;
+  user+='\nمتن یکپارچه فارسی را با طول دقیق ۴۷۵ تا ۵۲۵ کلمه بنویس:';
+  if(retryHint)user+=`\n\n[اصلاح اجباری]: ${retryHint}`;
+  return {sys,user};
+}
+
+/* SSE Text Generation (TTFB 3.8s, Stall 4.5s, Total 15s) */
+async function callTextSSE(key,modelId,sys,user){
+  const ac=new AbortController();st.abTxt=ac;
+  const t0=performance.now();
+  let got=false,tTtfb=null,tStall=null,tAll=null;
+  const abortWith=why=>{try{ac.abort(new Error(why))}catch{ac.abort()}};
+  tAll=setTimeout(()=>abortWith('تایم‌اوت کل 15s'),T_TXT_ALL);
+  tTtfb=setTimeout(()=>abortWith('تایم‌اوت شروع پاسخ 3.8s'),T_TTFB);
+
+  try{
+    const r=await fetch(`${API}/models/${encodeURIComponent(modelId)}:streamGenerateContent?alt=sse&key=${encodeURIComponent(key)}`,{
+      method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({
+        systemInstruction:{parts:[{text:sys}]},
+        contents:[{role:'user',parts:[{text:user}]}],
+        generationConfig:{temperature:0.45,maxOutputTokens:1400}
+      }),
+      signal:ac.signal
+    });
+    if(!r.ok){
+      const et=await r.text().catch(()=>'');
+      const err=new Error(`HTTP ${r.status} ${et.slice(0,110)}`);err.status=r.status;throw err;
+    }
+    const rd=r.body.getReader(),dec=new TextDecoder();
+    let buf='',out='';
+    while(true){
+      const {done,value}=await rd.read();if(done)break;
+      if(!got){got=true;clearTimeout(tTtfb);}
+      clearTimeout(tStall);tStall=setTimeout(()=>abortWith('وقفه جریان 4.5s'),T_STALL);
+      buf+=dec.decode(value,{stream:true});
+      const lines=buf.split('\n');buf=lines.pop()||'';
+      for(const ln of lines){
+        if(!ln.startsWith('data:'))continue;
+        const j=ln.slice(5).trim();if(!j||j==='[DONE]')continue;
+        try{
+          const o=JSON.parse(j),ps=o.candidates?.[0]?.content?.parts;
+          if(ps)for(const p of ps)if(p.text)out+=p.text;
+        }catch{}
+      }
+    }
+    out=out.replace(/[*#_`~>]/g,'').replace(/\s+/g,' ').trim();
+    if(!out)throw new Error('پاسخ متنی خالی');
+    return {text:out,ms:Math.round(performance.now()-t0)};
+  }finally{
+    clearTimeout(tAll);clearTimeout(tTtfb);clearTimeout(tStall);
+    if(st.abTxt===ac)st.abTxt=null;
+  }
+}
+
+async function genText(pkt,sid){
+  const prevTail=pkt.idx>0?(st.pkts[pkt.idx-1]?.text.slice(-360)||''):'';
+  const topic=el.topic.value.trim()||DEF_TOPIC;
+
+  for(const m of st.txtM){
+    for(let ki=0;ki<st.keys.length;ki++){
+      const k=st.keys[ki];
+      if(!st.run||sid!==st.sid)return null;
+      if(!canUse(k,m.id))continue;
+      setMUI(st.domTxt,m.id,'run','تولید');
+      el.step.textContent=`وضعیت: نگارش بسته ${fa(pkt.idx+1)} (${m.id})`;
+      let hint='',lastT='',lastW=0;
+
+      for(let att=0;att<3;att++){
+        if(!st.run||sid!==st.sid)return null;
+        try{
+          const {sys,user}=buildPrompt(topic,prevTail,hint);
+          const r=await callTextSSE(k,m.id,sys,user);
+          const n=wc(r.text);lastT=r.text;lastW=n;
+          if(n>=MIN_W&&n<=MAX_W){
+            setMUI(st.domTxt,m.id,'ok',`${(r.ms/1000).toFixed(1)}s`);
+            log('ok',`[متن] بسته ${pkt.idx+1} موفق: ${m.id} (${n} کلمه، ${(r.ms/1000).toFixed(1)}s)`);
+            return {text:r.text,words:n,model:m.id};
+          }
+          hint=n<MIN_W
+            ?`متن قبلی ${n} کلمه بود که کوتاه است. بدون توهم و با جزئیات مستند آن را به ۴۷۵ تا ۵۲۵ کلمه برسان.`
+            :`متن قبلی ${n} کلمه بود که بلند است. بدون حذف حقایق اصلی آن را به ۴۷۵ تا ۵۲۵ کلمه خلاصه کن.`;
+          log('wn',`[متن] بسته ${pkt.idx+1} روی ${m.id}: ${n} کلمه (تلاش ${att+1}/3 روی همین مدل)`);
+        }catch(e){
+          const code=e.status||0,msg=String(e.message||e);
+          if(code===404||code===403||/limit:\s*0|invalid/i.test(msg)){
+            markH(k,m.id,'dead');setMUI(st.domTxt,m.id,'er','غیرفعال');
+          }else{
+            markH(k,m.id,'cool',code===429?60000:35000);
+            setMUI(st.domTxt,m.id,code===429?'wn':'er',/تایم‌اوت|وقفه|abort/i.test(msg)?'تایم‌اوت':code===429?'محدود':'خطا');
+          }
+          log('wn',`[متن] رد ${m.id} (کلید #${ki+1}): ${msg}`);
+          lastT='';break;
+        }
+      }
+      if(lastT&&lastW>=300){
+        setMUI(st.domTxt,m.id,'ok',`${lastW} کلمه`);
+        log('wn',`[متن] پذیرش نزدیک‌ترین خروجی ${m.id} (${lastW} کلمه)`);
+        return {text:lastT,words:lastW,model:m.id};
+      }
+    }
+  }
+  throw new Error('همه مدل‌های متنی ناموفق بودند.');
+}
+
+/* Audio Encoding (PCM16LE -> WAV or native Blob) */
+function makeAudioBlob(b64,mime){
+  const bin=atob(b64),len=bin.length,bytes=new Uint8Array(len);
+  for(let i=0;i<len;i++)bytes[i]=bin.charCodeAt(i);
+  const low=String(mime||'').toLowerCase();
+  if(/wav|mpeg|mp3|ogg|webm/.test(low)){
+    return {url:URL.createObjectURL(new Blob([bytes],{type:mime})),kb:Math.round(len/1024),dur:0};
+  }
+  const rm=low.match(/rate=(\d+)/),rate=rm?parseInt(rm[1],10):24000;
+  const even=len-(len%2),buf=new ArrayBuffer(44+even),v=new DataView(buf);
+  const ws=(o,s)=>{for(let i=0;i<s.length;i++)v.setUint8(o+i,s.charCodeAt(i))};
+  ws(0,'RIFF');v.setUint32(4,36+even,true);ws(8,'WAVE');ws(12,'fmt ');
+  v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);
+  v.setUint32(24,rate,true);v.setUint32(28,rate*2,true);
+  v.setUint16(32,2,true);v.setUint16(34,16,true);ws(36,'data');
+  v.setUint32(40,even,true);new Uint8Array(buf,44).set(bytes.subarray(0,even));
+  const dur=Math.round((even/2)/rate);
+  return {url:URL.createObjectURL(new Blob([buf],{type:'audio/wav'})),kb:Math.round((44+even)/1024),dur};
+}
+
+/* Direct Pure-Persian TTS with Realistic Timeouts (60s Flash / 80s Pro) & Deep Diagnostics */
+async function callTtsOnce(key,ki,modelId,text,voiceName){
+  const isPro=/pro/i.test(modelId);
+  const limitMs=isPro?T_TTS_PRO:T_TTS_FLASH;
+  const limitS=limitMs/1000;
+  const ac=new AbortController();st.abTts=ac;
+  let timedOut=false;
+  const t0=performance.now();
+  const to=setTimeout(()=>{timedOut=true;ac.abort();},limitMs);
+
+  log('',`[TTS] شروع ${modelId} | کلید #${ki+1} | گوینده: ${voiceName} | ${wc(text)} کلمه (${text.length} کاراکتر) | سقف زمان: ${limitS}s`);
+
+  const postPayload=payload=>fetch(`${API}/models/${encodeURIComponent(modelId)}:generateContent?key=${encodeURIComponent(key)}`,{
+    method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify(payload),signal:ac.signal
+  });
+
+  try{
+    let r=await postPayload({
+      contents:[{parts:[{text}]}],
+      generationConfig:{responseModalities:['AUDIO'],speechConfig:{voiceConfig:{prebuiltVoiceConfig:{voiceName}}}}
+    });
+    if(r.status===400){
+      log('wn',`[TTS] HTTP 400 با speechConfig روی ${modelId} — تلاش با ساختار ساده‌شده AUDIO`);
+      r=await postPayload({
+        contents:[{parts:[{text}]}],
+        generationConfig:{responseModalities:['AUDIO']}
+      });
+    }
+    const elapsed=((performance.now()-t0)/1000).toFixed(1);
+    if(!r.ok){
+      let apiSt='',apiMsg='';
+      const raw=await r.text().catch(()=>'');
+      try{const j=JSON.parse(raw);apiSt=j.error?.status||'';apiMsg=j.error?.message||raw.slice(0,140);}catch{apiMsg=raw.slice(0,140);}
+      const err=new Error(`HTTP ${r.status} (${elapsed}s) | ${apiSt}: ${apiMsg}`);
+      err.status=r.status;err.diag=`[TTS] ❌ HTTP ${r.status} (${elapsed}s) | ${apiSt}: ${apiMsg}`;
+      throw err;
+    }
+    const d=await r.json();
+    const cand=d.candidates?.[0];
+    const parts=cand?.content?.parts||[];
+    const aud=parts.find(p=>p.inlineData&&p.inlineData.data&&String(p.inlineData.mimeType||'').startsWith('audio/'))
+            ||parts.find(p=>p.inlineData&&p.inlineData.data);
+    if(!aud){
+      const fr=cand?.finishReason||'نامشخص';
+      const br=d.promptFeedback?.blockReason||'ندارد';
+      const pInfo=parts.map(p=>p.inlineData?`inline(${p.inlineData.mimeType})`:p.text?`text(${p.text.slice(0,50)})`:'other').join(', ')||'خالی';
+      const err=new Error(`بدون صوت (${elapsed}s) | finishReason=${fr}`);
+      err.diag=`[TTS] ❌ پاسخ 200 بدون صوت (${elapsed}s) | finishReason=${fr} | blockReason=${br} | parts(${parts.length}): ${pInfo}`;
+      throw err;
+    }
+    const mime=aud.inlineData.mimeType||'audio/L16;rate=24000';
+    const out=makeAudioBlob(aud.inlineData.data,mime);
+    log('ok',`[TTS] ✅ موفق (${elapsed}s) | ${mime} | ${out.kb}KB | مدت تقریبی: ${out.dur}s`);
+    return {url:out.url,elapsed};
+  }catch(e){
+    const elapsed=((performance.now()-t0)/1000).toFixed(1);
+    if(timedOut){
+      const err=new Error(`تایم‌اوت ${limitS}s`);
+      err.isTimeout=true;
+      err.diag=`[TTS] ⏱ تایم‌اوت پس از ${elapsed}s (سقف ${limitS}s) — پاسخ کامل نرسید`;
+      throw err;
+    }
+    if(e.diag)throw e;
+    if(ac.signal.aborted){e.manual=true;throw e;}
+    e.diag=`[TTS] ❌ خطای شبکه/اتصال (${elapsed}s): ${e.message||e}`;
+    throw e;
+  }finally{
+    clearTimeout(to);if(st.abTts===ac)st.abTts=null;
+  }
+}
+
+async function genAudio(pkt,sid){
+  const voiceName=el.voice.value||'Kore';
+  pkt.voice=voiceName;
+  for(const m of st.ttsM){
+    for(let ki=0;ki<st.keys.length;ki++){
+      const k=st.keys[ki];
+      if(!st.run||sid!==st.sid)return null;
+      if(!canUse(k,m.id))continue;
+      const lim=/pro/i.test(m.id)?80:60;
+      setMUI(st.domTts,m.id,'run',`تولید (${lim}s)`);
+      el.step.textContent=`وضعیت: ساخت صدا بسته ${fa(pkt.idx+1)} (${m.id})`;
+      try{
+        const r=await callTtsOnce(k,ki,m.id,pkt.text,voiceName);
+        setMUI(st.domTts,m.id,'ok',`${r.elapsed}s`);
+        return {url:r.url};
+      }catch(e){
+        if(e.manual||!st.run||sid!==st.sid)return null;
+        const code=e.status||0,msg=String(e.message||e);
+        if(code===404||code===403||/limit:\s*0/i.test(msg)){
+          markH(k,m.id,'dead');setMUI(st.domTts,m.id,'er','غیرفعال');
+        }else{
+          markH(k,m.id,'cool',code===429?60000:40000);
+          setMUI(st.domTts,m.id,code===429?'wn':'er',e.isTimeout?'تایم‌اوت':code===429?'محدود':'خطا');
+        }
+        log('er',e.diag||`[TTS] ❌ خطا روی ${m.id}: ${msg}`);
+      }
+    }
+  }
+  throw new Error('همه مدل‌های گفتاری ناموفق بودند. جزئیات را در گزارش فنی ببینید.');
+}
+
+/* Live Text Rendering */
+function renderLive(){
+  el.pktB.textContent=`${fa(st.pkts.filter(p=>p.text).length)} بسته`;
+  const ready=st.pkts.filter(p=>p.text);
+  if(!ready.length){
+    el.live.innerHTML='<div class="empty">کلید API را وارد کنید و روی <strong>شروع پادکست</strong> بزنید تا روایت مستند و پیوسته آغاز شود.</div>';
+    return;
+  }
+  const f=document.createDocumentFragment();
+  ready.forEach(p=>{
+    const d=document.createElement('div');
+    d.className='pkt'+(st.run&&p.idx===st.playIdx&&p.url?' play':'');
+    d.id='pkt-'+p.idx;
+    d.innerHTML=
+      `<div class="pkt-h">
+        <span class="bg">بسته ${fa(p.idx+1)}</span>
+        <span class="bg ok">${fa(p.words)} کلمه</span>
+        <span class="bg">${esc(p.webTag)}</span>
+        <span class="bg">${esc(p.model)}</span>
+        ${p.voice?`<span class="bg wn">${esc(p.voice)}</span>`:''}
+      </div>
+      <p class="pkt-b">${esc(p.text)}</p>`;
+    f.append(d);
+  });
+  el.live.innerHTML='';el.live.append(f);
+  const act=$('pkt-'+st.playIdx);
+  if(act)act.scrollIntoView({block:'nearest',behavior:'smooth'});
+}
+
+/* Playback, MediaSession & Background Stability */
+function setMedia(pkt){
+  if(!('mediaSession' in navigator))return;
+  navigator.mediaSession.metadata=new MediaMetadata({
+    title:el.topic.value.trim()||DEF_TOPIC,
+    artist:'پادکست زنده دلخواه',
+    album:pkt?`بسته ${fa(pkt.idx+1)}`:'در حال پخش'
+  });
+  try{
+    navigator.mediaSession.setActionHandler('play',()=>{if(st.run&&st.paused)togglePause()});
+    navigator.mediaSession.setActionHandler('pause',()=>{if(st.run&&!st.paused)togglePause()});
+    navigator.mediaSession.setActionHandler('stop',stopPodcast);
+  }catch{}
+}
+async function reqWake(){try{if('wakeLock' in navigator&&!st.wake)st.wake=await navigator.wakeLock.request('screen')}catch{}}
+function relWake(){try{if(st.wake){st.wake.release();st.wake=null}}catch{}}
+async function unlockAudio(){
+  try{
+    const AC=window.AudioContext||window.webkitAudioContext;
+    if(AC){
+      if(!st.actx)st.actx=new AC();
+      if(st.actx.state==='suspended')await Promise.race([st.actx.resume(),new Promise(r=>setTimeout(r,150))]);
+    }
+  }catch{}
+}
+function playIfReady(){
+  if(!st.run||st.paused)return;
+  if(!el.audio.paused&&!el.audio.ended)return;
+  const p=st.pkts[st.playIdx];if(!p||!p.url)return;
+  if(el.audio.src!==p.url)el.audio.src=p.url;
+  el.bufB.textContent=`پخش: بسته ${fa(p.idx+1)}`;
+  setMedia(p);renderLive();
+  el.audio.play().catch(e=>log('wn','پخش خودکار: '+e.message));
+}
+async function pump(){
+  if(!st.run)return;
+  const sid=st.sid,maxI=st.playIdx+1;
+  while(st.pkts.length<=maxI)st.pkts.push({idx:st.pkts.length,text:'',words:0,model:'',webTag:st.webTag,voice:'',url:''});
+
+  if(!st.txtBusy){
+    const need=st.pkts.find((p,i)=>i>=st.playIdx&&i<=maxI&&!p.text);
+    if(need){
+      st.txtBusy=true;
+      try{
+        const r=await genText(need,sid);
+        if(!st.run||sid!==st.sid)return;
+        if(r){Object.assign(need,r);renderLive();}
+      }catch(e){showErr(e.message);log('er',e.message);stopPodcast();return;}
+      finally{st.txtBusy=false;}
+      if(st.run&&sid===st.sid)pump();
+    }
+  }
+  if(!st.ttsBusy){
+    const need=st.pkts.find((p,i)=>i>=st.playIdx&&i<=maxI&&p.text&&!p.url);
+    if(need){
+      st.ttsBusy=true;
+      try{
+        const r=await genAudio(need,sid);
+        if(!st.run||sid!==st.sid)return;
+        if(r){need.url=r.url;playIfReady();renderLive();}
+      }catch(e){showErr(e.message);log('er',e.message);stopPodcast();return;}
+      finally{st.ttsBusy=false;}
+      if(st.run&&sid===st.sid)pump();
+    }
+  }
+  playIfReady();
+}
+
+el.audio.addEventListener('ended',()=>{
+  if(!st.run)return;
+  if(st.playIdx>0){const pr=st.pkts[st.playIdx-1];if(pr&&pr.url){URL.revokeObjectURL(pr.url);pr.url='';}}
+  st.playIdx++;
+  el.bufB.textContent=`پخش: در انتظار بسته ${fa(st.playIdx+1)}`;
+  pump();
+});
+
+async function startPodcast(){
+  showErr('');
+  const ks=parseKeys();
+  if(!ks.length){showErr('لطفاً حداقل یک کلید API وارد کنید.');el.api.focus();return;}
+  if(!st.txtM.length||!st.ttsM.length)await discover();
+  if(!st.txtM.length||!st.ttsM.length){showErr('مدل‌های متنی یا گفتاری با این کلید در دسترس نیستند.');return;}
+
+  await unlockAudio();await reqWake();
+  st.run=true;st.paused=false;st.sid++;
+  st.pkts.forEach(p=>{if(p.url)URL.revokeObjectURL(p.url)});
+  st.pkts=[];st.playIdx=0;st.txtBusy=false;st.ttsBusy=false;
+  renderLive();
+  el.start.disabled=true;el.pause.disabled=false;el.stop.disabled=false;
+  el.step.textContent='وضعیت: جستجوی وب...';
+
+  const topic=el.topic.value.trim()||DEF_TOPIC;
+  try{localStorage.setItem(LS_T,topic)}catch{}
+  const sid=st.sid;
+  const w=await searchWebOnly(topic);
+  if(!st.run||sid!==st.sid)return;
+  st.webCtx=w.text;st.webTag=w.tag;
+  pump();
+}
+
+function togglePause(){
+  if(!st.run)return;
+  st.paused=!st.paused;
+  if(st.paused){el.audio.pause();el.bufB.textContent='پخش: مکث';log('wn','پخش متوقف موقت (مکث)');}
+  else{el.bufB.textContent=`پخش: بسته ${fa(st.playIdx+1)}`;playIfReady();log('ok','ادامه پخش');}
+}
+
+function stopPodcast(){
+  st.run=false;st.paused=false;st.sid++;
+  if(st.abTxt)try{st.abTxt.abort()}catch{}
+  if(st.abTts)try{st.abTts.abort()}catch{}
+  el.audio.pause();st.txtBusy=false;st.ttsBusy=false;relWake();
+  el.start.disabled=false;el.pause.disabled=true;el.stop.disabled=true;
+  el.step.textContent='وضعیت: متوقف';el.bufB.textContent='پخش: بیکار';
+  log('wn','پادکست متوقف شد (متن‌های تولیدشده حفظ شدند).');
+}
+
+/* Sleep Timer */
+function cycleSleep(){
+  st.slIdx=(st.slIdx+1)%SLEEP_M.length;
+  const m=SLEEP_M[st.slIdx];clearInterval(st.slIv);st.slIv=null;
+  if(!m){st.slEnd=0;el.sleep.textContent='تایمر خواب';el.sleep.classList.remove('on');return;}
+  st.slEnd=Date.now()+m*60000;el.sleep.classList.add('on');
+  const tick=()=>{
+    const rem=Math.max(0,st.slEnd-Date.now());
+    if(!rem){clearInterval(st.slIv);el.sleep.textContent='تایمر خواب';el.sleep.classList.remove('on');if(st.run)stopPodcast();return;}
+    const mm=Math.floor(rem/60000),ss=Math.floor((rem%60000)/1000);
+    el.sleep.textContent=`${fa(String(mm).padStart(2,'0'))}:${fa(String(ss).padStart(2,'0'))}`;
+  };
+  tick();st.slIv=setInterval(tick,1000);
+}
+
+/* Init & Events */
+try{
+  const sk=localStorage.getItem(LS_K);if(sk)el.api.value=sk;
+  const stp=localStorage.getItem(LS_T);
+  if(stp&&!OLD_TOPICS.has(stp.trim()))el.topic.value=stp;
+  else{el.topic.value=DEF_TOPIC;localStorage.setItem(LS_T,DEF_TOPIC);}
+  const sv=localStorage.getItem(LS_V);if(sv)el.voice.value=sv;
+}catch{}
+
+el.eye.addEventListener('click',()=>{const h=el.api.type==='password';el.api.type=h?'text':'password';el.eye.textContent=h?'مخفی':'نمایش';});
+['input','paste','change','blur'].forEach(ev=>el.api.addEventListener(ev,()=>schedDisc(350)));
+el.topic.addEventListener('change',()=>{try{localStorage.setItem(LS_T,el.topic.value.trim()||DEF_TOPIC)}catch{}});
+el.voice.addEventListener('change',()=>{try{localStorage.setItem(LS_V,el.voice.value)}catch{};log('ok',`گوینده بسته‌های بعدی: ${el.voice.value}`);});
+el.sleep.addEventListener('click',cycleSleep);
+el.start.addEventListener('click',startPodcast);
+el.pause.addEventListener('click',togglePause);
+el.stop.addEventListener('click',stopPodcast);
+el.copyLog.addEventListener('click',()=>{
+  const ta=document.createElement('textarea');ta.value=st.logs.map(x=>x.txt).join('\n');
+  document.body.append(ta);ta.select();try{document.execCommand('copy');log('ok','گزارش فنی کپی شد');}catch{}ta.remove();
+});
+el.clrLog.addEventListener('click',()=>{st.logs=[];el.logC.textContent='۰';el.logL.innerHTML='<div class="lr">پاک شد.</div>';});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&st.run)reqWake();});
+
+parseKeys();
+if(st.keys.length)schedDisc(100);
+})();
+</script>
+</body>
+</html>
